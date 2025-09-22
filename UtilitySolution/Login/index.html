@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utility WebGIS Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Wrapper -->
+    <div class="login-wrapper">
+        <div class="brand-header">
+            <img src="https://www.esri.com/content/dam/esrisites/en-us/common/icons/product-logos/ArcGIS-Enterprise.png" alt="Logo">
+            <h1>Utility Network</h1>
+        </div>
+
+        <div class="login-container">
+            <!-- Replace h2 with logo image -->
+            <div class="login-logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/18469/18469518.png" alt="Utility WebGIS Logo">
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn">Login</button>
+                <p class="error" id="errorMsg">Invalid username or password</p>
+            </form>
+        </div>
+        <footer>
+            <p>© 2025 Utility Network Portal | Powered by GIS</p>
+        </footer>
+    </div>
+
+    <!-- OTP Modal -->
+    <div class="otp-modal" id="otpModal">
+        <div class="otp-content">
+            <h2>2-Step Verification</h2>
+            <p>Enter the OTP sent to your registered email/phone</p>
+            <form id="otpForm">
+                <div class="input-group">
+                    <label for="otp">One-Time Password</label>
+                    <input type="text" id="otp" maxlength="6" placeholder="Enter 6-digit OTP" required>
+                </div>
+                <button type="submit" class="btn">Verify OTP</button>
+                <p class="error" id="otpError">Invalid OTP, try again</p>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

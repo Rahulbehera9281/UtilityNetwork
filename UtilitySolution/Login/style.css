@@ -1,0 +1,272 @@
+/* Global reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Animated gradient background */
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0079c1, #1d3557, #004a77);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Logo inside login container */
+.login-logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+    .login-logo img {
+        width: 90px; /* adjust size as needed */
+        height: auto;
+        display: inline-block;
+        animation: fadeIn 1s ease forwards;
+    }
+
+
+/* Wrapper with fade + slide animation */
+.login-wrapper {
+    background: #f5f7fa;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    width: 400px;
+    max-width: 95%;
+    text-align: center;
+    overflow: hidden;
+    transform: translateY(-30px);
+    opacity: 0;
+    animation: fadeSlideIn 1s ease forwards;
+}
+
+/* Brand Header */
+.brand-header {
+    background: #0079c1;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    animation: headerGlow 2s infinite alternate;
+}
+
+    .brand-header img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-header h1 {
+        color: #fff;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+/* Login container */
+.login-container {
+    padding: 30px 25px;
+}
+
+    .login-container h2 {
+        margin-bottom: 20px;
+        color: #1d3557;
+        font-weight: 600;
+        animation: fadeIn 1.2s ease forwards;
+    }
+
+/* Input fields */
+.input-group {
+    margin-bottom: 18px;
+    text-align: left;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+    .input-group label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 6px;
+        color: #444;
+        font-weight: 500;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #cbd5e0;
+        border-radius: 6px;
+        font-size: 14px;
+        transition: border 0.25s, box-shadow 0.25s, transform 0.2s;
+    }
+
+        .input-group input:focus {
+            border: 1px solid #0079c1;
+            box-shadow: 0 0 6px rgba(0, 121, 193, 0.4);
+            outline: none;
+            transform: scale(1.03); /* slight zoom effect */
+        }
+
+/* Button */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #0079c1, #005b8e);
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    animation: fadeIn 2s ease forwards;
+}
+
+    .btn:hover {
+        background: linear-gradient(90deg, #005b8e, #003f66);
+        transform: translateY(-2px);
+    }
+
+/* Error message */
+.error {
+    color: #d90429;
+    margin-top: 12px;
+    font-size: 14px;
+    display: none;
+}
+
+/* Footer */
+footer {
+    background: #e9ecef;
+    padding: 10px;
+    font-size: 13px;
+    color: #555;
+}
+
+/* Animations */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fadeSlideIn {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes headerGlow {
+    from {
+        box-shadow: 0 0 5px #0079c1;
+    }
+
+    to {
+        box-shadow: 0 0 15px #00b4d8;
+    }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .login-wrapper {
+        width: 100%;
+        margin: 10px;
+    }
+
+    .brand-header h1 {
+        font-size: 16px;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+
+/* OTP Modal */
+.otp-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none; /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.4s ease;
+    z-index: 1000;
+}
+
+.otp-content {
+    background: #fff;
+    border-radius: 12px;
+    width: 350px;
+    max-width: 90%;
+    padding: 30px 25px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    animation: slideUp 0.5s ease;
+}
+
+    .otp-content h2 {
+        margin-bottom: 10px;
+        color: #1d3557;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .otp-content p {
+        margin-bottom: 20px;
+        font-size: 14px;
+        color: #444;
+    }
+
+/* OTP input */
+#otp {
+    letter-spacing: 5px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
